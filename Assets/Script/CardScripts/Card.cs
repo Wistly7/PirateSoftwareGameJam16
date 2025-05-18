@@ -178,7 +178,10 @@ public class Card : MonoBehaviour, IPointerClickHandler
     {
         if (isActive)
         {
+            if(eventData.button == 0){
+
             CardSelected?.Invoke(this);
+            }
             // animatorOverrideController
         }
         // PlayAnim(animationClip);

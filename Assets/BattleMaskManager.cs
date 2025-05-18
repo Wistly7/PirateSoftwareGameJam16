@@ -19,7 +19,7 @@ public class BattleMaskManager : MonoBehaviour
         if(battleTutorial.tutorialComplete){
             gameObject.SetActive(false);
         }
-        print((int)battleTutorial.battleTutorialState);
+        // print((int)battleTutorial.battleTutorialState);
         ActivateMask((int)battleTutorial.battleTutorialState);
     }
 

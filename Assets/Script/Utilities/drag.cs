@@ -22,25 +22,35 @@ public class drag : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDragHand
     public void OnPointerClick(PointerEventData eventData)
     {
         // SoundFxManager.Instance.AudioManager(ClickAudioClip, transform, 1f);
-        GetComponent<Card>().PlayAnim(ShakeAnim);
+        if (eventData.button == 0)
+        {
+            // print("pressed");
+            GetComponent<Card>().PlayAnim(ShakeAnim);
+        }
     }
     public void OnBeginDrag(PointerEventData eventdata)
     {
-        canvasGroup.blocksRaycasts = false;
-        previousslot = transform.parent;
-        eventdata.pointerDrag.transform.SetParent(canvas.gameObject.transform);
-
+        if (eventdata.button == 0)
+        {
+            canvasGroup.blocksRaycasts = false;
+            previousslot = transform.parent;
+            eventdata.pointerDrag.transform.SetParent(canvas.gameObject.transform);
+        }
 
     }
     public void OnDrag(PointerEventData eventdata)
     {
+        if (eventdata.button == 0)
+        {
         // print("Dragging");
         // rectTransform.anchoredPosition=eventdata.position;
         eventdata.pointerDrag.GetComponent<RectTransform>().anchoredPosition += eventdata.delta / canvas.scaleFactor;
         // Vector3.Lerp(rectTransform.anchoredPosition,eventdata.delta / canvas.scaleFactor,Time.deltaTime);
-    }
+    }}
     public void OnEndDrag(PointerEventData eventdata)
     {
+        if (eventdata.button == 0)
+        {
         canvasGroup.blocksRaycasts = true;
         if (eventdata.pointerDrag.transform.parent == canvas.gameObject.transform)
         {
@@ -48,7 +58,7 @@ public class drag : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDragHand
         }
 
         eventdata.pointerDrag.GetComponent<RectTransform>().anchoredPosition = Vector3.zero;
-    }
+    }}
 
 
 }

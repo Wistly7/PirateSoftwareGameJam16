@@ -7,6 +7,7 @@ using JetBrains.Annotations;
 using UnityEngine.UI;
 using Unity.VisualScripting;
 using UnityEngine.SceneManagement;
+using System.Linq;
 
 public class BattleManager : MonoBehaviour
 {
@@ -68,7 +69,7 @@ public class BattleManager : MonoBehaviour
         {
 
             WinScreen.SetActive(true);
-            GiveReward(RewardCards,RewardPacks, RewardMoney);
+            GiveReward(RewardCards, RewardPacks, RewardMoney);
             SoundFxManager.Instance.AudioManager(WinSFX, transform, 1f);
         }
         else
@@ -104,7 +105,7 @@ public class BattleManager : MonoBehaviour
 
     public IEnumerator NextRound()
     {
-        
+
         changePhaseImg.changePhase(changePhaseImg.BattlePhases.SetUpPhase);
         Deck.DrawOneCard();
         yield return StartCoroutine(EnemyPlacesCard());
@@ -121,7 +122,7 @@ public class BattleManager : MonoBehaviour
                 PlayerCards.Add(card.GetComponentInChildren<Card>());
             }
         }
-
+        // print(PlayerCards.Count);
         // Getting Enemy Cards
         List<Card> EnemyCards = new List<Card>();
         foreach (GameObject card in EnemySlots)
@@ -165,7 +166,7 @@ public class BattleManager : MonoBehaviour
         EnemyCards = new List<Card>();
         foreach (GameObject card in EnemySlots)
         {
-            if (card.transform.childCount>0)
+            if (card.transform.childCount > 0)
             {
                 EnemyCards.Add(card.GetComponentInChildren<Card>());
             }
@@ -217,13 +218,13 @@ public class BattleManager : MonoBehaviour
                 {
 
                     EnemyCards[i].Action(EnemySlots);
-                    EnemyCards[i].target.setBorder(false,Color.clear);
+                    EnemyCards[i].target.setBorder(false, Color.clear);
                     EnemyCards[i].target = null;
                 }
                 else
                 {
                     EnemyCards[i].Action(PlayerSlots);
-                    EnemyCards[i].target.setBorder(false,Color.clear);
+                    EnemyCards[i].target.setBorder(false, Color.clear);
                     EnemyCards[i].target = null;
 
                 }
@@ -320,15 +321,21 @@ public class BattleManager : MonoBehaviour
         Card AttackingCard = null;
         // int TargetCard = -1;
         AttackStages attackStages = AttackStages.SelectCard;
-        int cardleft = PlayerCards.Count;
+        List<Card> cardleft = new List<Card>();
+        cardleft.AddRange(PlayerCards);
 
         // List<Card> availableCards=newPlayerCards;
 
-        while (cardleft > 0)
+        while (cardleft.Count > 0)
         {
-            List<Card> newPlayerCards = PlayerCards;
+            print(cardleft.Count);
+            List<Card> newPlayerCards = new List<Card>();
 
-            List<Card> newEnemyCards = EnemyCards;
+            newPlayerCards.AddRange(PlayerCards);
+
+            List<Card> newEnemyCards = new List<Card>();
+
+            newEnemyCards.AddRange(EnemyCards);
 
             while (attackStages == AttackStages.SelectCard)
             {
@@ -399,7 +406,8 @@ public class BattleManager : MonoBehaviour
                     newPlayerCards.Remove(AttackingCard);
                     // DeActivateCards(new List<Card>{AttackingCard});
                     attackStages = AttackStages.SelectCard;
-                    cardleft -= 1;
+                    // cardleft -= 1;
+                    cardleft.Remove(AttackingCard);
 
                 }
                 else
@@ -410,7 +418,8 @@ public class BattleManager : MonoBehaviour
                     newPlayerCards.Remove(AttackingCard);
                     // DeActivateCards(new List<Card>{AttackingCard});
                     attackStages = AttackStages.SelectCard;
-                    cardleft -= 1;
+                    // cardleft -= 1;
+                    cardleft.Remove(AttackingCard);
 
                 }
                 yield return new WaitForSeconds(1f);
@@ -455,8 +464,8 @@ public class BattleManager : MonoBehaviour
         {
             if (cards[i] != null)
             {
-                
-                cards[i].setBorder(true,new Color(207/255f,36/255f,211/255f));
+
+                cards[i].setBorder(true, new Color(207 / 255f, 36 / 255f, 211 / 255f));
             }
         }
     }
@@ -467,7 +476,7 @@ public class BattleManager : MonoBehaviour
             if (cards[i] != null)
             {
 
-                cards[i].setBorder(false,Color.clear);
+                cards[i].setBorder(false, Color.clear);
             }
         }
     }
@@ -484,10 +493,12 @@ public class BattleManager : MonoBehaviour
     }
     public IEnumerator EnemyAi(List<Card> EnemyCards, List<Card> PlayerCards)
     {
-        List<Card> playerCardNotNull = PlayerCards;
+        List<Card> playerCardNotNull = new List<Card>();
+        playerCardNotNull.AddRange(PlayerCards);
         playerCardNotNull.RemoveAll(x => !x);
 
-        List<Card> enemyCardNotNull = EnemyCards;
+        List<Card> enemyCardNotNull = new List<Card>();
+        enemyCardNotNull.AddRange(EnemyCards);
         enemyCardNotNull.RemoveAll(x => !x);
 
         if (PlayerUnit.GetComponent<PlayerUnit>().Barrier < PlayerUnit.GetComponent<PlayerUnit>().BarrierThreshold)
@@ -496,10 +507,10 @@ public class BattleManager : MonoBehaviour
         }
 
         List<Card> targets = new List<Card>();
-        if (EnemyCards.Count > 0)
+        if (enemyCardNotNull.Count > 0)
         {
 
-            foreach (Card enemy in EnemyCards)
+            foreach (Card enemy in enemyCardNotNull)
             {
                 if (enemy != null)
                 {
@@ -507,15 +518,15 @@ public class BattleManager : MonoBehaviour
                     if (enemy.targetSelf == false)
                     {
 
-                        enemy.target = PlayerCards[UnityEngine.Random.Range(0, playerCardNotNull.Count)];
+                        enemy.target = playerCardNotNull[UnityEngine.Random.Range(0, playerCardNotNull.Count)];
 
                     }
                     else
                     {
-                        enemy.target = EnemyCards[UnityEngine.Random.Range(0, enemyCardNotNull.Count)];
+                        enemy.target = enemyCardNotNull[UnityEngine.Random.Range(0, enemyCardNotNull.Count)];
 
                     }
-                    enemy.target.setBorder(true,Color.red);
+                    enemy.target.setBorder(true, Color.red);
                     SoundFxManager.Instance.AudioManagerFixedTime(SelectAudioClip, transform, 1f, 0.3f);
                     yield return new WaitForSeconds(0.3f);
                 }
@@ -523,7 +534,7 @@ public class BattleManager : MonoBehaviour
         }
         // return targets;
     }
-    public void GiveReward(List<BaseCard> RewardCards,List<Pack> RewardPacks, int coins)
+    public void GiveReward(List<BaseCard> RewardCards, List<Pack> RewardPacks, int coins)
     {
         foreach (BaseCard card in RewardCards)
         {

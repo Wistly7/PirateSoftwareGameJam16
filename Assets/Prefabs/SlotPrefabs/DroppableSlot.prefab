@@ -130,4 +130,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afee9fdf82579af4ab32ba2faade3aab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  SlotColor: {r: 1, g: 1, b: 1, a: 1}
   DropAudioClip: {fileID: 8300000, guid: 4c352f956814569408102639863d262c, type: 3}

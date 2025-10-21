@@ -217,13 +217,11 @@ public class BattleManager : MonoBehaviour
                 {
 
                     EnemyCards[i].Action(EnemySlots);
-                    EnemyCards[i].target.setBorder(false,Color.clear);
                     EnemyCards[i].target = null;
                 }
                 else
                 {
                     EnemyCards[i].Action(PlayerSlots);
-                    EnemyCards[i].target.setBorder(false,Color.clear);
                     EnemyCards[i].target = null;
 
                 }
@@ -456,7 +454,6 @@ public class BattleManager : MonoBehaviour
             if (cards[i] != null)
             {
                 
-                cards[i].setBorder(true,new Color(207/255f,36/255f,211/255f));
             }
         }
     }
@@ -467,7 +464,6 @@ public class BattleManager : MonoBehaviour
             if (cards[i] != null)
             {
 
-                cards[i].setBorder(false,Color.clear);
             }
         }
     }
@@ -515,7 +511,6 @@ public class BattleManager : MonoBehaviour
                         enemy.target = EnemyCards[UnityEngine.Random.Range(0, enemyCardNotNull.Count)];
 
                     }
-                    enemy.target.setBorder(true,Color.red);
                     SoundFxManager.Instance.AudioManagerFixedTime(SelectAudioClip, transform, 1f, 0.3f);
                     yield return new WaitForSeconds(0.3f);
                 }

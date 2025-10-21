@@ -9,7 +9,7 @@ using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class Card : MonoBehaviour, IPointerClickHandler
+public class Card : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler , IPointerExitHandler
 {
     [SerializeField] public BaseCard CardSO;
     // [SerializeField] TMP_Text cardName;
@@ -32,6 +32,7 @@ public class Card : MonoBehaviour, IPointerClickHandler
 
     [SerializeField] Image cardImg;
     [SerializeField] LineRenderer lineRenderer;
+    public Color CardColor;
     public bool isActive;
     public bool isSelectable;
     public bool targetSelf;
@@ -43,7 +44,9 @@ public class Card : MonoBehaviour, IPointerClickHandler
     public bool isEnemy;
     public AnimationClip SpawnAnim;
     [SerializeField] AnimationClip animationClip;
-    [SerializeField] GameObject Border;
+    [SerializeField] Image IndicatorImage;
+    [SerializeField] GameObject Indicator;
+    [SerializeField] GameObject Lines;
     public static event Action<bool> CardDestroyed;
     // public UnityEvent unityEvent;
 
@@ -83,7 +86,7 @@ public class Card : MonoBehaviour, IPointerClickHandler
         if (target != null)
         {
 
-            target.setBorder(false,Color.clear);
+        
         }
         if(isUnit){
             CardDestroyed.Invoke(isEnemy);
@@ -92,16 +95,22 @@ public class Card : MonoBehaviour, IPointerClickHandler
     }
     // Update is called once per frame
     void Update()
-    {
+    {   
+        Indicator = transform.Find("visual").Find("indicator").gameObject;
+        Lines = transform.Find("visual").Find("Lines").gameObject;
+
         if (target != null)
         {
             // add -1 to the z axis
+            IndicatorImage.color = target.CardColor;
+            lineRenderer.startColor = target.CardColor;
             lineRenderer.SetPosition(0, new Vector3(transform.position.x, transform.position.y, 0));
             lineRenderer.SetPosition(1, new Vector3(target.transform.position.x, target.transform.position.y, 0));
             // Debug.DrawLine(transform.position, target.transform.position);
         }
         else
         {
+            Indicator.SetActive(false);
             lineRenderer.SetPosition(0, Vector3.zero);
             lineRenderer.SetPosition(1, Vector3.zero);
         }
@@ -190,9 +199,17 @@ public class Card : MonoBehaviour, IPointerClickHandler
         animatorOverrideController["BasicAttackAnim"] = animationClip;
         animator.SetTrigger("Attack");
     }
-    public void setBorder(bool setBorder,Color color)
+
+
+    public void OnPointerEnter(PointerEventData eventData)
     {
-        Border.GetComponent<RawImage>().color = color;
-        Border.SetActive(setBorder);
+        Indicator.SetActive(false);
+        Lines.SetActive(true);
+    }
+    
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        Indicator.SetActive(true);
+        Lines.SetActive(false);
     }
 }

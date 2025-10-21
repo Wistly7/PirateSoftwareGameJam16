@@ -127,6 +127,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 229155260}
     m_Modifications:
+    - target: {fileID: 2705502758853557006, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
+      propertyPath: SlotColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705502758853557006, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
+      propertyPath: SlotColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705502758853557006, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
+      propertyPath: SlotColor.g
+      value: 0.97091186
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705502758853557006, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
+      propertyPath: SlotColor.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4404458895516183359, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -335,6 +351,22 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 7560b3ddfa533444fa9e1dfa520e3d43, type: 2}
     - target: {fileID: 4883202295339801104, guid: 9b9a6bbd45532314d886c3e9e0eac295, type: 3}
       propertyPath: isUnit
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4883202295339801104, guid: 9b9a6bbd45532314d886c3e9e0eac295, type: 3}
+      propertyPath: CardColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4883202295339801104, guid: 9b9a6bbd45532314d886c3e9e0eac295, type: 3}
+      propertyPath: CardColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4883202295339801104, guid: 9b9a6bbd45532314d886c3e9e0eac295, type: 3}
+      propertyPath: CardColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4883202295339801104, guid: 9b9a6bbd45532314d886c3e9e0eac295, type: 3}
+      propertyPath: CardColor.r
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4883202295339801104, guid: 9b9a6bbd45532314d886c3e9e0eac295, type: 3}
@@ -6370,6 +6402,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 229155260}
     m_Modifications:
+    - target: {fileID: 2705502758853557006, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
+      propertyPath: SlotColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705502758853557006, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
+      propertyPath: SlotColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705502758853557006, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
+      propertyPath: SlotColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705502758853557006, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
+      propertyPath: SlotColor.r
+      value: 0.6229758
+      objectReference: {fileID: 0}
     - target: {fileID: 4404458895516183359, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -6789,6 +6837,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 229155260}
     m_Modifications:
+    - target: {fileID: 2705502758853557006, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
+      propertyPath: SlotColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705502758853557006, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
+      propertyPath: SlotColor.b
+      value: 0.04870534
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705502758853557006, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
+      propertyPath: SlotColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705502758853557006, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
+      propertyPath: SlotColor.r
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4404458895516183359, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -8029,6 +8093,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 229155260}
     m_Modifications:
+    - target: {fileID: 2705502758853557006, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
+      propertyPath: SlotColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705502758853557006, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
+      propertyPath: SlotColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705502758853557006, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
+      propertyPath: SlotColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705502758853557006, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
+      propertyPath: SlotColor.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4404458895516183359, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -8128,6 +8208,18 @@ PrefabInstance:
     - target: {fileID: 7226024736119381499, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
       propertyPath: m_Name
       value: DroppableSlot (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8608356628168544188, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8608356628168544188, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8608356628168544188, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
+      propertyPath: m_Color.r
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8608356628168544188, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
       propertyPath: m_Enabled
@@ -14078,6 +14170,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 229155260}
     m_Modifications:
+    - target: {fileID: 2705502758853557006, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
+      propertyPath: SlotColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705502758853557006, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
+      propertyPath: SlotColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705502758853557006, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
+      propertyPath: SlotColor.g
+      value: 0.016945362
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705502758853557006, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
+      propertyPath: SlotColor.r
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4404458895516183359, guid: 231537af67c2f17479454d8915ea5a52, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

@@ -1,10 +1,18 @@
+
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
 public class drop : MonoBehaviour, IDropHandler
 {
+    [SerializeField] Color SlotColor;
     [SerializeField] AudioClip DropAudioClip;
+
+    public void Start()
+    {
+        GetComponent<Image>().color = SlotColor;
+    }
     public void OnDrop(PointerEventData eventData)
     {
         // Debug.Log ("Dropped") ;
@@ -14,6 +22,7 @@ public class drop : MonoBehaviour, IDropHandler
             {
 
                 eventData.pointerDrag.transform.SetParent(this.transform);
+                eventData.pointerDrag.gameObject.GetComponent<Card>().CardColor = SlotColor;
                 // eventData.pointerDrag.GetComponent<RectTransform> ().anchoredPosition = GetComponent<RectTransform> ().anchoredPosition;
                 eventData.pointerDrag.GetComponent<RectTransform>().anchoredPosition = Vector3.zero;
 
